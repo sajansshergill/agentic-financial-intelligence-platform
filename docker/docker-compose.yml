@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    container_name: afip-postgres
+    environment:
+      POSTGRES_USER: afip
+      POSTGRES_PASSWORD: afip
+      POSTGRES_DB: afip
+    ports:
+      - "5432:5432"
+    volumes:
+      - afip_pgdata:/var/lib/postgresql/data
+volumes:
+  afip_pgdata:
