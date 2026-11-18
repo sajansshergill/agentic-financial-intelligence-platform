@@ -1,6 +1,37 @@
 # 🚀 Agentic Financial Intelligence Platform (AFIP)
 ### An Enterprise-Grade AI Agentic System for Financial Analytics, Forecasting & Intelligent Decision Support
 
+![agentic-financial-intelligence-platform demo](docs/demo.gif)
+
+## The console
+
+AFIP ships with an interactive Streamlit console (`app/dashboard.py`) that runs
+the platform's own logic standalone — it loads the committed star-schema CSVs
+when present and otherwise regenerates the exact deterministic dataset from
+`src/pipelines/generate_synthetic_data.py` (seed 7):
+
+- **Live sidebar filters** — date range, companies, cost centers, products, an
+  anomalies-only toggle and a minimum-revenue threshold; every chart, table
+  and KPI re-renders instantly.
+- **KPI cards with deltas** — revenue vs. the prior equal-length period, total
+  cost (COGS + opex), margin, anomaly events and total variance.
+- **Animated charts** — Plotly `animation_frame` views: monthly revenue by
+  company and variance components by quarter, both playable.
+- **3D finance space** — a rotatable `Scatter3d` of daily company × cost-center
+  totals in date × revenue × cost space, plus a cost-center × month
+  **variance surface** terrain (drag to orbit, scroll to zoom).
+- **Agent workflow, live** — the five agents run in pandas on the filtered
+  data: quarterly KPI rollup (Data Retrieval), variance flagging at 1.6× the
+  median (Anomaly), QoQ cost drill-down (Root Cause), a Welch t-test (Stats
+  Validation) and the executive narrative (Explanation).
+- **Anomaly explorer** — the injected anomaly events (spiked COGS / opex /
+  usage variance) as a revenue-vs-COGS bubble chart, by month, with the
+  underlying rows.
+- **Dark UI** — gradient hero header, glass KPI cards and a custom dark
+  theme (`.streamlit/config.toml` + inline CSS).
+
+Run it with: `streamlit run app/dashboard.py`
+
 ## 📌 Overview
 The **Agentic Financial Intelligence Platform (AFIP)** is a production-style, multi-agent AI system that analyzes enterprise finacial data to automatically:
 - Detect cost and revenue anomalies
